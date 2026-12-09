@@ -90,4 +90,70 @@ class UserModel extends Model
         }
         return false;
     }
+
+    /**
+     * Mengambil data profil peran dari tabel admin/manager/karyawan/tamu sesuai role.
+     */
+    public function getRoleProfile(int $userId, string $role): array
+    {
+        $tableMap = [
+            'admin'    => 'admin',
+            'manajer'  => 'manager',
+            'karyawan' => 'karyawan',
+            'pengguna' => 'tamu',
+        ];
+        $table = $tableMap[$role] ?? null;
+        if ($table === null || ! $this->db->tableExists($table)) {
+            return [];
+        }
+
+        return $this->db->table($table)->where('user_id', $userId)->get()->getRowArray() ?? [];
+    }
+
+    /**
+     * Menyinkronkan baris profil peran di tabel admin/manager/karyawan/tamu saat user dibuat/diubah.
+     */
+    public function syncRoleProfile(int $userId, string $role, array $profileData = []): void
+    {
+        $tableMap = [
+            'admin'    => ['table' => 'admin',    'fields' => ['kode_admin']],
+            'manajer'  => ['table' => 'manager',  'fields' => ['departemen']],
+            'karyawan' => ['table' => 'karyawan', 'fields' => ['nip', 'shift']],
+            'pengguna' => ['table' => 'tamu',     'fields' => ['no_ktp', 'alamat']],
+        ];
+
+        if (! isset($tableMap[$role])) {
+            return;
+        }
+
+        // Hapus baris di tabel peran lain jika role berubah
+        foreach ($tableMap as $r => $cfg) {
+            if ($r !== $role && $this->db->tableExists($cfg['table'])) {
+                $this->db->table($cfg['table'])->where('user_id', $userId)->delete();
+            }
+        }
+
+        $targetTable = $tableMap[$role]['table'];
+        if (! $this->db->tableExists($targetTable)) {
+            return;
+        }
+
+        $payload = [];
+        foreach ($tableMap[$role]['fields'] as $field) {
+            if (array_key_exists($field, $profileData)) {
+                $val = trim((string) $profileData[$field]);
+                $payload[$field] = $val !== '' ? $val : null;
+            }
+        }
+
+        $existing = $this->db->table($targetTable)->where('user_id', $userId)->get()->getRowArray();
+        if ($existing) {
+            if (! empty($payload)) {
+                $this->db->table($targetTable)->where('user_id', $userId)->update($payload);
+            }
+        } else {
+            $payload['user_id'] = $userId;
+            $this->db->table($targetTable)->insert($payload);
+        }
+    }
 }

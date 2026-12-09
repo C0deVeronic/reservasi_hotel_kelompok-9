@@ -94,6 +94,27 @@ class DatabaseSeeder extends Seeder
         $karyawanId = 3;
         $budiId     = 4;
         $sitiId     = 5;
+        $andiId     = 6;
+
+        // 1b. Profil peran (admin, manager, karyawan, tamu)
+        $db->table('admin')->insert([
+            'user_id'    => $adminId,
+            'kode_admin' => 'ADM-001',
+        ]);
+        $db->table('manager')->insert([
+            'user_id'    => $manajerId,
+            'departemen' => 'Operasional',
+        ]);
+        $db->table('karyawan')->insert([
+            'user_id' => $karyawanId,
+            'nip'     => '199001012020011001',
+            'shift'   => 'Pagi',
+        ]);
+        $db->table('tamu')->insertBatch([
+            ['user_id' => $budiId, 'no_ktp' => '3174011205950012', 'alamat' => 'Jl. Merdeka No. 10, Jakarta'],
+            ['user_id' => $sitiId, 'no_ktp' => '3275024508980004', 'alamat' => 'Jl. Sudirman No. 25, Bekasi'],
+            ['user_id' => $andiId, 'no_ktp' => null, 'alamat' => null],
+        ]);
 
         // 2. Room Types (3 tipe kamar)
         $roomTypes = [

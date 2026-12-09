@@ -21,9 +21,10 @@ class Users extends BaseController
     public function create()
     {
         return view('admin/users/form', [
-            'title' => 'Tambah Akun',
-            'user'  => null,
-            'roles' => self::ROLES,
+            'title'   => 'Tambah Akun',
+            'user'    => null,
+            'profile' => [],
+            'roles'   => self::ROLES,
         ]);
     }
 
@@ -43,7 +44,7 @@ class Users extends BaseController
 
         $role = (string) $this->request->getPost('role');
         $userModel = new UserModel();
-        $userModel->insert([
+        $userId = $userModel->insert([
             'full_name'           => trim((string) $this->request->getPost('full_name')),
             'email'               => trim((string) $this->request->getPost('email')),
             'phone'               => trim((string) $this->request->getPost('phone')),
@@ -51,7 +52,9 @@ class Users extends BaseController
             'verification_status' => $role === 'pengguna' ? 'belum' : 'terverifikasi',
             'password_hash'       => password_hash((string) $this->request->getPost('password'), PASSWORD_DEFAULT),
             'created_at'          => date('Y-m-d H:i:s'),
-        ]);
+        ], true);
+
+        $userModel->syncRoleProfile((int) $userId, $role, $this->extractProfileInput());
 
         return redirect()->to('/admin/users')->with('success', 'Akun berhasil ditambahkan.');
     }
@@ -65,9 +68,10 @@ class Users extends BaseController
         }
 
         return view('admin/users/form', [
-            'title' => 'Ubah Akun',
-            'user'  => $user,
-            'roles' => self::ROLES,
+            'title'   => 'Ubah Akun',
+            'user'    => $user,
+            'profile' => $userModel->getRoleProfile($id, (string) $user['role']),
+            'roles'   => self::ROLES,
         ]);
     }
 
@@ -104,6 +108,7 @@ class Users extends BaseController
         }
 
         $userModel->update($id, $data);
+        $userModel->syncRoleProfile($id, $data['role'], $this->extractProfileInput());
         return redirect()->to('/admin/users')->with('success', 'Akun berhasil diperbarui.');
     }
 
@@ -124,5 +129,17 @@ class Users extends BaseController
 
         $userModel->delete($id);
         return redirect()->to('/admin/users')->with('success', 'Akun berhasil dihapus.');
+    }
+
+    private function extractProfileInput(): array
+    {
+        return [
+            'kode_admin' => $this->request->getPost('kode_admin'),
+            'departemen' => $this->request->getPost('departemen'),
+            'nip'        => $this->request->getPost('nip'),
+            'shift'      => $this->request->getPost('shift'),
+            'no_ktp'     => $this->request->getPost('no_ktp'),
+            'alamat'     => $this->request->getPost('alamat'),
+        ];
     }
 }

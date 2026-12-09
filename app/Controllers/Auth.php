@@ -88,6 +88,8 @@ class Auth extends BaseController
             'created_at'          => date('Y-m-d H:i:s'),
         ], true);
 
+        $userModel->syncRoleProfile((int) $userId, 'pengguna');
+
         session()->regenerate(true);
         session()->set([
             'isLoggedIn'          => true,

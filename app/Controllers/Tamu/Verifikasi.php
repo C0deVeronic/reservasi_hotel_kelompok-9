@@ -59,12 +59,14 @@ class Verifikasi extends BaseController
         $randomName = $file->getRandomName();
         $file->move($uploadDir, $randomName);
 
+        $idNumber = trim((string) $this->request->getPost('id_number'));
         $userModel->update($userId, [
-            'id_number'           => trim((string) $this->request->getPost('id_number')),
+            'id_number'           => $idNumber,
             'id_photo_path'       => $randomName,
             'verification_status' => 'menunggu',
             'verification_note'   => null,
         ]);
+        $userModel->syncRoleProfile($userId, 'pengguna', ['no_ktp' => $idNumber]);
 
         session()->set('verification_status', 'menunggu');
 

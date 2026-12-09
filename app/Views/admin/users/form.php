@@ -35,7 +35,60 @@
             <label for="password">Kata Sandi <?= $user ? '(kosongkan jika tidak diubah)' : '' ?></label>
             <input type="password" id="password" name="password" <?= $user ? '' : 'required minlength="6"' ?>>
         </div>
+
+        <div class="role-profile-group" data-role="admin">
+            <div class="form-group">
+                <label for="kode_admin">Kode Admin</label>
+                <input type="text" id="kode_admin" name="kode_admin" value="<?= old('kode_admin', $profile['kode_admin'] ?? '') ?>" placeholder="Contoh: ADM-001">
+            </div>
+        </div>
+
+        <div class="role-profile-group" data-role="manajer">
+            <div class="form-group">
+                <label for="departemen">Departemen</label>
+                <input type="text" id="departemen" name="departemen" value="<?= old('departemen', $profile['departemen'] ?? '') ?>" placeholder="Contoh: Operasional">
+            </div>
+        </div>
+
+        <div class="role-profile-group" data-role="karyawan">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="nip">NIP</label>
+                    <input type="text" id="nip" name="nip" value="<?= old('nip', $profile['nip'] ?? '') ?>">
+                </div>
+                <div class="form-group">
+                    <label for="shift">Shift</label>
+                    <input type="text" id="shift" name="shift" value="<?= old('shift', $profile['shift'] ?? '') ?>" placeholder="Contoh: Pagi / Malam">
+                </div>
+            </div>
+        </div>
+
+        <div class="role-profile-group" data-role="pengguna">
+            <div class="form-group">
+                <label for="no_ktp">No. KTP</label>
+                <input type="text" id="no_ktp" name="no_ktp" value="<?= old('no_ktp', $profile['no_ktp'] ?? '') ?>">
+            </div>
+            <div class="form-group">
+                <label for="alamat">Alamat</label>
+                <textarea id="alamat" name="alamat" rows="2"><?= old('alamat', $profile['alamat'] ?? '') ?></textarea>
+            </div>
+        </div>
+
         <button type="submit" class="btn btn-primary">Simpan</button>
     </form>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var roleSelect = document.getElementById('role');
+    var groups = document.querySelectorAll('.role-profile-group');
+    function toggleRoleFields() {
+        var val = roleSelect.value;
+        groups.forEach(function (g) {
+            g.style.display = (g.getAttribute('data-role') === val) ? 'block' : 'none';
+        });
+    }
+    roleSelect.addEventListener('change', toggleRoleFields);
+    toggleRoleFields();
+});
+</script>
 <?= $this->endSection() ?>
