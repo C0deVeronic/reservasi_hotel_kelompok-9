@@ -1,25 +1,31 @@
 <?= $this->extend('layouts/tamu') ?>
 
 <?= $this->section('content') ?>
-<div class="box">
-    <h1>Cari Ketersediaan Kamar</h1>
-    <form action="<?= site_url('/') ?>" method="get" class="form-inline">
-        <div class="form-group">
-            <label for="check_in">Check-In</label>
-            <input type="date" id="check_in" name="check_in" value="<?= esc($checkIn) ?>" required>
+<div class="hero-banner" style="background-image: url('<?= base_url('uploads/rooms/room-deluxe.jpg') ?>');">
+    <div class="hero-inner">
+        <span class="hero-kicker">Reservasi Mudah &amp; Cepat</span>
+        <h1>Temukan Kamar Hotel Terbaik untuk Anda</h1>
+        <p class="hero-desc">Pilih tanggal menginap dan jumlah tamu untuk melihat kamar yang tersedia beserta foto dan fasilitas lengkapnya.</p>
+        <div class="hero-search-card">
+            <form action="<?= site_url('/') ?>" method="get" class="form-inline">
+                <div class="form-group">
+                    <label for="check_in">Check-In</label>
+                    <input type="date" id="check_in" name="check_in" value="<?= esc($checkIn) ?>" required>
+                </div>
+                <div class="form-group">
+                    <label for="check_out">Check-Out</label>
+                    <input type="date" id="check_out" name="check_out" value="<?= esc($checkOut) ?>" required>
+                </div>
+                <div class="form-group" style="width:120px;">
+                    <label for="guest_count">Jumlah Tamu</label>
+                    <input type="number" id="guest_count" name="guest_count" min="1" value="<?= esc($guestCount) ?>" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Cari Kamar</button>
+                </div>
+            </form>
         </div>
-        <div class="form-group">
-            <label for="check_out">Check-Out</label>
-            <input type="date" id="check_out" name="check_out" value="<?= esc($checkOut) ?>" required>
-        </div>
-        <div class="form-group" style="width:110px;">
-            <label for="guest_count">Jumlah Tamu</label>
-            <input type="number" id="guest_count" name="guest_count" min="1" value="<?= esc($guestCount) ?>" required>
-        </div>
-        <div class="form-group">
-            <button type="submit" class="btn btn-primary">Cari Kamar</button>
-        </div>
-    </form>
+    </div>
 </div>
 
 <?php if ($searched): ?>
@@ -99,7 +105,10 @@
                 <?php $imgUrl = room_image_url($rm['image_path'] ?? null); ?>
                 <div class="room-card">
                     <?php if ($imgUrl): ?>
-                        <img src="<?= esc($imgUrl) ?>" alt="Kamar <?= esc($rm['room_number']) ?>" class="room-card-img room-img-preview" data-title="Kamar <?= esc($rm['room_number']) ?> - <?= esc($rm['type_name']) ?>">
+                        <div class="room-card-media">
+                            <img src="<?= esc($imgUrl) ?>" alt="Kamar <?= esc($rm['room_number']) ?>" class="room-card-img room-img-preview" data-title="Kamar <?= esc($rm['room_number']) ?> - <?= esc($rm['type_name']) ?>">
+                            <span class="room-card-zoom-hint">Klik perbesar</span>
+                        </div>
                     <?php else: ?>
                         <div class="room-card-placeholder">Belum ada gambar</div>
                     <?php endif; ?>

@@ -12,7 +12,7 @@ class Auth extends BaseController
             return $this->redirectByRole((string) session()->get('role'));
         }
 
-        return view('auth/login', ['title' => 'Masuk - Sistem Reservasi Hotel']);
+        return view('auth/login', ['title' => 'Masuk - HotelGo']);
     }
 
     public function attemptLogin()

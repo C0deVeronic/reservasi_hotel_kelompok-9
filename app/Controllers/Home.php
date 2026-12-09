@@ -63,7 +63,7 @@ class Home extends BaseController
             ->findAll();
 
         return view('home/index', [
-            'title'          => 'Sistem Informasi Reservasi Kamar Hotel',
+            'title'          => 'HotelGo',
             'roomTypes'      => $roomTypeModel->orderBy('price_per_night', 'ASC')->findAll(),
             'rooms'          => $rooms,
             'searched'       => $searched,

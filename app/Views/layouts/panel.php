@@ -15,7 +15,7 @@ $uri  = uri_string();
     <aside class="sidebar">
         <div>
             <div class="sidebar-title">
-                Reservasi Hotel
+                HotelGo
                 <span class="sidebar-role"><?= esc($role) ?></span>
             </div>
             <ul class="sidebar-nav">
