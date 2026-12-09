@@ -14,6 +14,7 @@ class RoomModel extends Model
         'room_type_id',
         'room_number',
         'status',
+        'image_path',
     ];
 
     public function getAllWithType(): array

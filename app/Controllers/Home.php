@@ -44,6 +44,7 @@ class Home extends BaseController
                         'capacity'        => $rm['capacity'],
                         'facilities'      => $rm['facilities'],
                         'price_per_night' => $rm['price_per_night'],
+                        'image_path'      => $rm['image_path'] ?? null,
                     ];
                 }
             }
@@ -55,9 +56,16 @@ class Home extends BaseController
             $canBook = $userModel->isVerified((int) session()->get('user_id'));
         }
 
+        $rooms = $roomModel->select('rooms.*, room_types.name AS type_name, room_types.capacity, room_types.price_per_night, room_types.facilities, room_types.description')
+            ->join('room_types', 'room_types.id = rooms.room_type_id')
+            ->where('rooms.status !=', 'tidak aktif')
+            ->orderBy('rooms.room_number', 'ASC')
+            ->findAll();
+
         return view('home/index', [
             'title'          => 'Sistem Informasi Reservasi Kamar Hotel',
             'roomTypes'      => $roomTypeModel->orderBy('price_per_night', 'ASC')->findAll(),
+            'rooms'          => $rooms,
             'searched'       => $searched,
             'searchError'    => $searchError,
             'availableRooms' => $availableRooms,

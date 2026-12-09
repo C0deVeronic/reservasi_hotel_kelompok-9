@@ -123,16 +123,16 @@ class DatabaseSeeder extends Seeder
 
         // 3. Rooms (10 kamar)
         $rooms = [
-            ['room_type_id' => 1, 'room_number' => '101', 'status' => 'tersedia'],
-            ['room_type_id' => 1, 'room_number' => '102', 'status' => 'tersedia'],
-            ['room_type_id' => 1, 'room_number' => '103', 'status' => 'tersedia'],
-            ['room_type_id' => 1, 'room_number' => '104', 'status' => 'perawatan'],
-            ['room_type_id' => 2, 'room_number' => '201', 'status' => 'tersedia'],
-            ['room_type_id' => 2, 'room_number' => '202', 'status' => 'tersedia'],
-            ['room_type_id' => 2, 'room_number' => '203', 'status' => 'tersedia'],
-            ['room_type_id' => 2, 'room_number' => '204', 'status' => 'tersedia'],
-            ['room_type_id' => 3, 'room_number' => '301', 'status' => 'tersedia'],
-            ['room_type_id' => 3, 'room_number' => '302', 'status' => 'tersedia'],
+            ['room_type_id' => 1, 'room_number' => '101', 'status' => 'tersedia',   'image_path' => 'room-standard.jpg'],
+            ['room_type_id' => 1, 'room_number' => '102', 'status' => 'tersedia',   'image_path' => 'room-standard.jpg'],
+            ['room_type_id' => 1, 'room_number' => '103', 'status' => 'tersedia',   'image_path' => 'room-standard.jpg'],
+            ['room_type_id' => 1, 'room_number' => '104', 'status' => 'perawatan',  'image_path' => 'room-standard.jpg'],
+            ['room_type_id' => 2, 'room_number' => '201', 'status' => 'tersedia',   'image_path' => 'room-deluxe.jpg'],
+            ['room_type_id' => 2, 'room_number' => '202', 'status' => 'tersedia',   'image_path' => 'room-deluxe.jpg'],
+            ['room_type_id' => 2, 'room_number' => '203', 'status' => 'tersedia',   'image_path' => 'room-deluxe.jpg'],
+            ['room_type_id' => 2, 'room_number' => '204', 'status' => 'tersedia',   'image_path' => 'room-deluxe.jpg'],
+            ['room_type_id' => 3, 'room_number' => '301', 'status' => 'tersedia',   'image_path' => 'room-suite.jpg'],
+            ['room_type_id' => 3, 'room_number' => '302', 'status' => 'tersedia',   'image_path' => 'room-suite.jpg'],
         ];
         $db->table('rooms')->insertBatch($rooms);
 

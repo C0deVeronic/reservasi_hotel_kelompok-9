@@ -8,7 +8,8 @@ use App\Models\RoomTypeModel;
 
 class Rooms extends BaseController
 {
-    private const STATUSES = ['tersedia', 'perawatan', 'tidak aktif'];
+    private const STATUSES       = ['tersedia', 'perawatan', 'tidak aktif'];
+    private const SEEDED_IMAGES  = ['room-standard.jpg', 'room-deluxe.jpg', 'room-suite.jpg'];
 
     public function index()
     {
@@ -38,8 +39,22 @@ class Rooms extends BaseController
             'status'       => 'required|in_list[tersedia,perawatan,tidak aktif]',
         ];
 
+        $file      = $this->request->getFile('image');
+        $hasUpload = $file && $file->getError() !== UPLOAD_ERR_NO_FILE;
+        if ($hasUpload) {
+            $rules['image'] = 'uploaded[image]|is_image[image]|max_size[image,2048]|ext_in[image,jpg,jpeg,png,webp]|mime_in[image,image/jpeg,image/png,image/webp]';
+        }
+
         if (! $this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+        $imagePath = null;
+        if ($hasUpload) {
+            $imagePath = $this->saveRoomImage($file);
+            if ($imagePath === null) {
+                return redirect()->back()->withInput()->with('error', 'Berkas gambar kamar tidak valid.');
+            }
         }
 
         $roomModel = new RoomModel();
@@ -47,6 +62,7 @@ class Rooms extends BaseController
             'room_type_id' => (int) $this->request->getPost('room_type_id'),
             'room_number'  => trim((string) $this->request->getPost('room_number')),
             'status'       => (string) $this->request->getPost('status'),
+            'image_path'   => $imagePath,
         ]);
 
         return redirect()->to('/admin/rooms')->with('success', 'Kamar berhasil ditambahkan.');
@@ -73,7 +89,8 @@ class Rooms extends BaseController
     public function update(int $id)
     {
         $roomModel = new RoomModel();
-        if (! $roomModel->find($id)) {
+        $room      = $roomModel->find($id);
+        if (! $room) {
             return redirect()->to('/admin/rooms')->with('error', 'Kamar tidak ditemukan.');
         }
 
@@ -83,15 +100,32 @@ class Rooms extends BaseController
             'status'       => 'required|in_list[tersedia,perawatan,tidak aktif]',
         ];
 
+        $file      = $this->request->getFile('image');
+        $hasUpload = $file && $file->getError() !== UPLOAD_ERR_NO_FILE;
+        if ($hasUpload) {
+            $rules['image'] = 'uploaded[image]|is_image[image]|max_size[image,2048]|ext_in[image,jpg,jpeg,png,webp]|mime_in[image,image/jpeg,image/png,image/webp]';
+        }
+
         if (! $this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        $roomModel->update($id, [
+        $data = [
             'room_type_id' => (int) $this->request->getPost('room_type_id'),
             'room_number'  => trim((string) $this->request->getPost('room_number')),
             'status'       => (string) $this->request->getPost('status'),
-        ]);
+        ];
+
+        if ($hasUpload) {
+            $newImagePath = $this->saveRoomImage($file);
+            if ($newImagePath === null) {
+                return redirect()->back()->withInput()->with('error', 'Berkas gambar kamar tidak valid.');
+            }
+            $this->deleteRoomImageIfCustom($room['image_path'] ?? null);
+            $data['image_path'] = $newImagePath;
+        }
+
+        $roomModel->update($id, $data);
 
         return redirect()->to('/admin/rooms')->with('success', 'Data kamar berhasil diperbarui.');
     }
@@ -110,7 +144,8 @@ class Rooms extends BaseController
     public function delete(int $id)
     {
         $roomModel = new RoomModel();
-        if (! $roomModel->find($id)) {
+        $room      = $roomModel->find($id);
+        if (! $room) {
             return redirect()->to('/admin/rooms')->with('error', 'Kamar tidak ditemukan.');
         }
 
@@ -119,6 +154,39 @@ class Rooms extends BaseController
         }
 
         $roomModel->delete($id);
+        $this->deleteRoomImageIfCustom($room['image_path'] ?? null);
         return redirect()->to('/admin/rooms')->with('success', 'Kamar berhasil dihapus.');
+    }
+
+    private function saveRoomImage($file): ?string
+    {
+        if (! $file || ! $file->isValid() || $file->hasMoved()) {
+            return null;
+        }
+
+        $uploadDir = FCPATH . 'uploads/rooms';
+        if (! is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+
+        $randomName = $file->getRandomName();
+        $file->move($uploadDir, $randomName);
+
+        return $randomName;
+    }
+
+    private function deleteRoomImageIfCustom(?string $imagePath): void
+    {
+        if (empty($imagePath)) {
+            return;
+        }
+        $safeName = basename($imagePath);
+        if (in_array($safeName, self::SEEDED_IMAGES, true)) {
+            return;
+        }
+        $fullPath = FCPATH . 'uploads/rooms/' . $safeName;
+        if (is_file($fullPath)) {
+            @unlink($fullPath);
+        }
     }
 }

@@ -10,6 +10,7 @@
         <table>
             <thead>
                 <tr>
+                    <th>Gambar</th>
                     <th>No. Kamar</th>
                     <th>Tipe Kamar</th>
                     <th>Kapasitas</th>
@@ -20,7 +21,15 @@
             </thead>
             <tbody>
                 <?php foreach ($rooms as $r): ?>
+                    <?php $imgUrl = room_image_url($r['image_path'] ?? null); ?>
                     <tr>
+                        <td>
+                            <?php if ($imgUrl): ?>
+                                <img src="<?= esc($imgUrl) ?>" alt="Kamar <?= esc($r['room_number']) ?>" class="room-thumb">
+                            <?php else: ?>
+                                <span class="text-muted">-</span>
+                            <?php endif; ?>
+                        </td>
                         <td><strong><?= esc($r['room_number']) ?></strong></td>
                         <td><?= esc($r['type_name']) ?></td>
                         <td><?= esc($r['capacity']) ?> tamu</td>

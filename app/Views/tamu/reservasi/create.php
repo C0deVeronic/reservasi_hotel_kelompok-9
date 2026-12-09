@@ -7,6 +7,13 @@
         <a href="<?= site_url('/') ?>" class="btn btn-sm">Kembali</a>
     </div>
 
+    <?php $imgUrl = room_image_url($room['image_path'] ?? null); ?>
+    <?php if ($imgUrl): ?>
+        <div style="margin-bottom:14px;">
+            <img src="<?= esc($imgUrl) ?>" alt="Kamar <?= esc($room['room_number']) ?>" style="width:100%; max-height:260px; object-fit:cover; border-radius:4px; border:1px solid var(--border); display:block;">
+        </div>
+    <?php endif; ?>
+
     <table>
         <tr><th style="width:180px;">Kamar</th><td><?= esc($room['room_number']) ?> - <?= esc($room['type_name']) ?></td></tr>
         <tr><th>Kapasitas Maksimal</th><td><?= esc($room['capacity']) ?> tamu</td></tr>

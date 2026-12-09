@@ -70,3 +70,17 @@ if (! function_exists('label_status')) {
         return $map[$status] ?? ucfirst($status);
     }
 }
+
+if (! function_exists('room_image_url')) {
+    function room_image_url(?string $imagePath): ?string
+    {
+        if (empty($imagePath)) {
+            return null;
+        }
+        $safeName = basename($imagePath);
+        if (! is_file(FCPATH . 'uploads/rooms/' . $safeName)) {
+            return null;
+        }
+        return base_url('uploads/rooms/' . $safeName);
+    }
+}

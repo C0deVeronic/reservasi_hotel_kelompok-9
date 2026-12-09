@@ -34,6 +34,7 @@
                 <table>
                     <thead>
                         <tr>
+                            <th>Gambar</th>
                             <th>No. Kamar</th>
                             <th>Tipe Kamar</th>
                             <th>Kapasitas</th>
@@ -50,8 +51,16 @@
                             <?php
                             $subtotal = $nights * (float) $r['price_per_night'];
                             $withTax  = $subtotal * 1.10;
+                            $imgUrl   = room_image_url($r['image_path'] ?? null);
                             ?>
                             <tr>
+                                <td>
+                                    <?php if ($imgUrl): ?>
+                                        <img src="<?= esc($imgUrl) ?>" alt="Kamar <?= esc($r['room_number']) ?>" class="room-thumb room-img-preview" data-title="Kamar <?= esc($r['room_number']) ?> - <?= esc($r['type_name']) ?>">
+                                    <?php else: ?>
+                                        <span class="text-muted">Tidak ada gambar</span>
+                                    <?php endif; ?>
+                                </td>
                                 <td><strong><?= esc($r['room_number']) ?></strong></td>
                                 <td><?= esc($r['type_name']) ?></td>
                                 <td><?= esc($r['capacity']) ?> tamu</td>
@@ -81,6 +90,37 @@
 <?php endif; ?>
 
 <div class="box">
+    <h2>Daftar Kamar Hotel</h2>
+    <?php if (empty($rooms)): ?>
+        <p class="text-muted">Belum ada data kamar.</p>
+    <?php else: ?>
+        <div class="room-grid">
+            <?php foreach ($rooms as $rm): ?>
+                <?php $imgUrl = room_image_url($rm['image_path'] ?? null); ?>
+                <div class="room-card">
+                    <?php if ($imgUrl): ?>
+                        <img src="<?= esc($imgUrl) ?>" alt="Kamar <?= esc($rm['room_number']) ?>" class="room-card-img room-img-preview" data-title="Kamar <?= esc($rm['room_number']) ?> - <?= esc($rm['type_name']) ?>">
+                    <?php else: ?>
+                        <div class="room-card-placeholder">Belum ada gambar</div>
+                    <?php endif; ?>
+                    <div class="room-card-body">
+                        <div class="room-card-top">
+                            <strong>Kamar <?= esc($rm['room_number']) ?></strong>
+                            <span class="status-label"><?= esc(label_status($rm['status'])) ?></span>
+                        </div>
+                        <div class="room-card-type"><?= esc($rm['type_name']) ?> &middot; <?= esc($rm['capacity']) ?> tamu</div>
+                        <div class="room-card-price"><?= format_rupiah($rm['price_per_night']) ?> <span class="text-muted">/ malam</span></div>
+                        <?php if (! empty($rm['facilities'])): ?>
+                            <div class="text-muted" style="margin-top:6px;"><?= esc($rm['facilities']) ?></div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</div>
+
+<div class="box">
     <h2>Daftar Tipe Kamar</h2>
     <div class="table-wrap">
         <table>
@@ -105,4 +145,50 @@
         </table>
     </div>
 </div>
+
+<div id="roomImageModal" class="room-modal" aria-hidden="true">
+    <div class="room-modal-dialog">
+        <div class="room-modal-header">
+            <strong id="roomModalTitle">Foto Kamar</strong>
+            <button type="button" id="roomModalClose" class="btn btn-sm">Tutup</button>
+        </div>
+        <img id="roomModalImg" src="" alt="Foto Kamar" class="room-modal-img">
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var modal = document.getElementById('roomImageModal');
+    var modalImg = document.getElementById('roomModalImg');
+    var modalTitle = document.getElementById('roomModalTitle');
+    var closeBtn = document.getElementById('roomModalClose');
+
+    document.querySelectorAll('.room-img-preview').forEach(function (img) {
+        img.addEventListener('click', function () {
+            modalImg.src = img.src;
+            modalTitle.textContent = img.getAttribute('data-title') || 'Foto Kamar';
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        });
+    });
+
+    function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        modalImg.src = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+            closeModal();
+        }
+    });
+});
+</script>
 <?= $this->endSection() ?>
