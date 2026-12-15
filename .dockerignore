@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.vscode
+.idea
+vendor/
+tests/
+writable/cache/*
+!writable/cache/index.html
+writable/logs/*
+!writable/logs/index.html
+writable/session/*
+!writable/session/index.html
+writable/debugbar/*
+!writable/debugbar/index.html
+writable/uploads/proofs/*
+writable/uploads/identities/*

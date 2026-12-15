@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      CI_ENVIRONMENT: ${CI_ENVIRONMENT:-production}
+      app.baseURL: ${APP_BASE_URL:-http://localhost:8080/}
+      database.default.hostname: db
+      database.default.database: ${DB_NAME:-hotel_reservasi}
+      database.default.username: ${DB_USER:-hotelgo}
+      database.default.password: ${DB_PASS:-hotelgo_pass}
+      database.default.DBDriver: MySQLi
+      database.default.port: 3306
+      database.default.charset: utf8mb4
+      database.default.DBCollat: utf8mb4_general_ci
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads_writable:/var/www/html/writable/uploads
+      - uploads_rooms:/var/www/html/public/uploads/rooms
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-hotel_reservasi}
+      MYSQL_USER: ${DB_USER:-hotelgo}
+      MYSQL_PASSWORD: ${DB_PASS:-hotelgo_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-root_pass}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  db_data:
+  uploads_writable:
+  uploads_rooms:
