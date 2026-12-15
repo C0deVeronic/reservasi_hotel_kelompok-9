@@ -9,7 +9,17 @@ use App\Models\RoomTypeModel;
 class Rooms extends BaseController
 {
     private const STATUSES       = ['tersedia', 'perawatan', 'tidak aktif'];
-    private const SEEDED_IMAGES  = ['room-standard.jpg', 'room-deluxe.jpg', 'room-suite.jpg'];
+    private const SEEDED_IMAGES  = [
+        'room-standard.jpg',
+        'room-deluxe.jpg',
+        'room-suite.jpg',
+        'room-103.jpg',
+        'room-104.jpg',
+        'room-202.jpg',
+        'room-203.jpg',
+        'room-204.jpg',
+        'room-302.jpg',
+    ];
 
     public function index()
     {

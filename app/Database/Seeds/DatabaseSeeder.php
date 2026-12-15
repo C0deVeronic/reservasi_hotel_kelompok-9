@@ -146,14 +146,14 @@ class DatabaseSeeder extends Seeder
         $rooms = [
             ['room_type_id' => 1, 'room_number' => '101', 'status' => 'tersedia',   'image_path' => 'room-standard.jpg'],
             ['room_type_id' => 1, 'room_number' => '102', 'status' => 'tersedia',   'image_path' => 'room-standard.jpg'],
-            ['room_type_id' => 1, 'room_number' => '103', 'status' => 'tersedia',   'image_path' => 'room-standard.jpg'],
-            ['room_type_id' => 1, 'room_number' => '104', 'status' => 'perawatan',  'image_path' => 'room-standard.jpg'],
+            ['room_type_id' => 1, 'room_number' => '103', 'status' => 'tersedia',   'image_path' => 'room-103.jpg'],
+            ['room_type_id' => 1, 'room_number' => '104', 'status' => 'perawatan',  'image_path' => 'room-104.jpg'],
             ['room_type_id' => 2, 'room_number' => '201', 'status' => 'tersedia',   'image_path' => 'room-deluxe.jpg'],
-            ['room_type_id' => 2, 'room_number' => '202', 'status' => 'tersedia',   'image_path' => 'room-deluxe.jpg'],
-            ['room_type_id' => 2, 'room_number' => '203', 'status' => 'tersedia',   'image_path' => 'room-deluxe.jpg'],
-            ['room_type_id' => 2, 'room_number' => '204', 'status' => 'tersedia',   'image_path' => 'room-deluxe.jpg'],
+            ['room_type_id' => 2, 'room_number' => '202', 'status' => 'tersedia',   'image_path' => 'room-202.jpg'],
+            ['room_type_id' => 2, 'room_number' => '203', 'status' => 'tersedia',   'image_path' => 'room-203.jpg'],
+            ['room_type_id' => 2, 'room_number' => '204', 'status' => 'tersedia',   'image_path' => 'room-204.jpg'],
             ['room_type_id' => 3, 'room_number' => '301', 'status' => 'tersedia',   'image_path' => 'room-suite.jpg'],
-            ['room_type_id' => 3, 'room_number' => '302', 'status' => 'tersedia',   'image_path' => 'room-suite.jpg'],
+            ['room_type_id' => 3, 'room_number' => '302', 'status' => 'tersedia',   'image_path' => 'room-302.jpg'],
         ];
         $db->table('rooms')->insertBatch($rooms);
 
