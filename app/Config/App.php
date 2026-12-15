@@ -199,4 +199,28 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        // Auto-detect baseURL from incoming request when not explicitly overridden
+        $envBaseUrl = getenv('APP_BASE_URL') ?: ($_ENV['APP_BASE_URL'] ?? '');
+        if ($envBaseUrl !== '') {
+            $this->baseURL = rtrim($envBaseUrl, '/') . '/';
+            return;
+        }
+
+        if (($this->baseURL === '' || $this->baseURL === 'http://localhost:8080/') && ! empty($_SERVER['HTTP_HOST'])) {
+            $isHttps = (! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+                || ((int) ($_SERVER['SERVER_PORT'] ?? 0) === 443);
+            $scheme = $isHttps ? 'https' : 'http';
+            $scriptDir = isset($_SERVER['SCRIPT_NAME'])
+                ? str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']))
+                : '/';
+            $basePath = rtrim($scriptDir, '/') . '/';
+            $this->baseURL = $scheme . '://' . $_SERVER['HTTP_HOST'] . $basePath;
+        }
+    }
 }

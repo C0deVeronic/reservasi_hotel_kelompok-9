@@ -6,7 +6,7 @@ services:
       - "${APP_PORT:-8080}:80"
     environment:
       CI_ENVIRONMENT: ${CI_ENVIRONMENT:-production}
-      app.baseURL: ${APP_BASE_URL:-http://localhost:8080/}
+      APP_BASE_URL: ${APP_BASE_URL:-}
       database.default.hostname: db
       database.default.database: ${DB_NAME:-hotel_reservasi}
       database.default.username: ${DB_USER:-hotelgo}
