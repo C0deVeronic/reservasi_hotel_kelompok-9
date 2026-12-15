@@ -124,13 +124,13 @@ p {
     flex-wrap: wrap;
 }
 
-.topnav a {
+.topnav a:not(.btn) {
     color: var(--text);
     font-size: 13px;
     padding: 6px 0;
 }
 
-.topnav a.active {
+.topnav a:not(.btn).active {
     color: var(--accent);
     font-weight: 600;
     border-bottom: 2px solid var(--accent);
@@ -189,7 +189,7 @@ p {
 .sidebar-nav a {
     display: block;
     padding: 7px 10px;
-    border-radius: 3px;
+    border-radius: 5px;
     color: var(--text);
     font-size: 13px;
 }
@@ -300,7 +300,7 @@ textarea {
     width: 100%;
     padding: 7px 9px;
     border: 1px solid var(--border);
-    border-radius: 3px;
+    border-radius: 5px;
     font-size: 13px;
     font-family: inherit;
     background: var(--surface);
@@ -334,7 +334,7 @@ input[readonly] {
     padding: 7px 14px;
     font-size: 13px;
     font-weight: 500;
-    border-radius: 3px;
+    border-radius: 5px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
@@ -369,7 +369,7 @@ input[readonly] {
 }
 
 .btn-sm {
-    padding: 4px 9px;
+    padding: 5px 12px;
     font-size: 12px;
 }
 
@@ -380,9 +380,26 @@ input[readonly] {
     align-items: center;
 }
 
-/* Tables */
+.topbar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
 .table-wrap {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -427,7 +444,7 @@ tfoot td, tfoot th {
     font-weight: 600;
     padding: 1px 6px;
     border: 1px solid var(--border);
-    border-radius: 3px;
+    border-radius: 5px;
     background: var(--bg);
     color: var(--text);
     white-space: nowrap;
@@ -436,7 +453,7 @@ tfoot td, tfoot th {
 /* Alerts */
 .alert {
     padding: 9px 12px;
-    border-radius: 3px;
+    border-radius: 5px;
     margin-bottom: 14px;
     font-size: 13px;
     border: 1px solid var(--border);
@@ -699,7 +716,7 @@ tfoot td, tfoot th {
     background: #1c2026;
     color: #ffffff;
     padding: 5px 8px;
-    border-radius: 3px;
+    border-radius: 5px;
     font-size: 11px;
     pointer-events: none;
     white-space: nowrap;
@@ -711,7 +728,7 @@ tfoot td, tfoot th {
     width: 84px;
     height: 58px;
     object-fit: cover;
-    border-radius: 3px;
+    border-radius: 5px;
     border: 1px solid var(--border);
     display: block;
 }
@@ -779,7 +796,7 @@ tfoot td, tfoot th {
 
 .room-card-placeholder {
     width: 100%;
-    height: 170px;
+    height: 185px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -831,7 +848,7 @@ tfoot td, tfoot th {
 .room-modal-dialog {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius);
     max-width: 720px;
     width: 100%;
     padding: 12px;
@@ -849,19 +866,7 @@ tfoot td, tfoot th {
     max-height: 75vh;
     object-fit: contain;
     display: block;
-    border-radius: 3px;
-}
-
-@media (max-width: 768px) {
-    .room-grid {
-        grid-template-columns: 1fr;
-    }
-    .auth-panel {
-        grid-template-columns: 1fr;
-    }
-    .auth-panel-visual {
-        min-height: 180px;
-    }
+    border-radius: 5px;
 }
 
 /* QRIS Box */
@@ -930,16 +935,111 @@ tfoot td, tfoot th {
     }
 }
 
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 190px;
+    }
+    .panel-main {
+        padding: 16px 18px;
+    }
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid-3, .room-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
+    .topbar {
+        padding: 8px 12px;
+    }
+    .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
+        gap: 8px;
+    }
+    .nav-toggle {
+        display: inline-block;
+    }
+    .nav-collapse {
+        display: none;
+    }
+    .nav-collapse.is-open {
+        display: block;
+    }
+    .topnav.nav-collapse.is-open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 8px 0 4px 0;
+        border-top: 1px solid var(--border);
+    }
+    .container {
+        margin: 12px auto;
+        padding: 0 12px;
+    }
     .panel-shell {
         flex-direction: column;
     }
     .sidebar {
         width: 100%;
+        padding: 10px 12px;
         border-right: none;
         border-bottom: 1px solid var(--border);
     }
-    .grid-2, .grid-3, .grid-4 {
+    .sidebar-title {
+        border-bottom: none;
+        padding: 0;
+        margin-bottom: 0;
+    }
+    .sidebar-nav {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+    }
+    .sidebar-footer {
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+    .panel-main {
+        padding: 14px 12px;
+    }
+    .box {
+        padding: 12px;
+    }
+    .grid-2, .grid-3, .grid-4, .room-grid {
         grid-template-columns: 1fr;
+    }
+    .auth-panel {
+        grid-template-columns: 1fr;
+    }
+    .auth-panel-visual {
+        min-height: 180px;
+    }
+    .hero-banner {
+        padding: 20px 14px 16px 14px;
+    }
+    .hero-inner h1 {
+        font-size: 20px;
+    }
+    .form-inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .form-inline .form-group {
+        width: 100% !important;
+    }
+    .auth-wrap {
+        margin: 16px auto;
+    }
+    .chart-box {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .chart-box svg {
+        min-width: 520px;
     }
 }

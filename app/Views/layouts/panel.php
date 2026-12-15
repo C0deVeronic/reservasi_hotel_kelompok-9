@@ -14,10 +14,14 @@ $uri  = uri_string();
 <div class="panel-shell">
     <aside class="sidebar">
         <div>
-            <div class="sidebar-title">
-                HotelGo
-                <span class="sidebar-role"><?= esc($role) ?></span>
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    HotelGo
+                    <span class="sidebar-role"><?= esc($role) ?></span>
+                </div>
+                <button type="button" class="btn btn-sm nav-toggle" data-target="panel-nav-body" aria-expanded="false">Menu</button>
             </div>
+            <div id="panel-nav-body" class="nav-collapse">
             <ul class="sidebar-nav">
                 <?php if ($role === 'admin'): ?>
                     <li><a href="<?= site_url('admin/dashboard') ?>" class="<?= str_starts_with($uri, 'admin/dashboard') ? 'active' : '' ?>">Dashboard</a></li>
@@ -47,8 +51,9 @@ $uri  = uri_string();
                     <li><a href="<?= site_url('jadwal') ?>" class="<?= str_starts_with($uri, 'jadwal') ? 'active' : '' ?>">Jadwal Ketersediaan</a></li>
                 <?php endif; ?>
             </ul>
+            </div>
         </div>
-        <div class="sidebar-footer">
+        <div class="sidebar-footer" id="panel-nav-footer">
             <div style="margin-bottom:8px;"><strong><?= esc(session()->get('full_name')) ?></strong></div>
             <form action="<?= site_url('logout') ?>" method="post">
                 <?= csrf_field() ?>

@@ -10,11 +10,14 @@
 <?php $uri = uri_string(); ?>
 <header class="topbar">
     <div class="topbar-inner">
-        <a href="<?= site_url('/') ?>" class="brand">
-            <span class="brand-mark">H</span>
-            <span>HotelGo</span>
-        </a>
-        <nav class="topnav">
+        <div class="topbar-head">
+            <a href="<?= site_url('/') ?>" class="brand">
+                <span class="brand-mark">H</span>
+                <span>HotelGo</span>
+            </a>
+            <button type="button" class="btn btn-sm nav-toggle" data-target="tamu-topnav" aria-expanded="false">Menu</button>
+        </div>
+        <nav id="tamu-topnav" class="topnav nav-collapse">
             <a href="<?= site_url('/') ?>" class="<?= $uri === '' ? 'active' : '' ?>">Tipe Kamar & Cari</a>
             <a href="<?= site_url('jadwal') ?>" class="<?= str_starts_with($uri, 'jadwal') ? 'active' : '' ?>">Jadwal Ketersediaan</a>
             <?php if (session()->get('isLoggedIn')): ?>

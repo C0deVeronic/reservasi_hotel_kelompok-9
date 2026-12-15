@@ -1,4 +1,16 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // 0. Toggle menu responsif untuk mobile
+    document.querySelectorAll('.nav-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-target');
+            var target = targetId ? document.getElementById(targetId) : null;
+            if (target) {
+                var isOpen = target.classList.toggle('is-open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+        });
+    });
+
     // 1. Pengeluaran operasional dinamis pada form Laporan Harian Karyawan
     var expBody = document.getElementById('expense-rows');
     var addExpBtn = document.getElementById('add-expense-row');
